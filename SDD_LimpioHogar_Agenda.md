@@ -406,4 +406,34 @@ Bottom navigation bar fija con 4 secciones:
 
 ---
 
+## 13. Registro de Decisiones
+
+### D-01 (14-12-2026): Nuevo proyecto de Supabase y reglas de acceso definitivas
+
+**Contexto:** el proyecto de Supabase anterior se perdió por pausa prolongada: su dirección dejó de existir y la app quedó sin inicio de sesión ni datos.
+
+**Decisión:**
+- Nuevo proyecto `limpiohogar-agenda`, referencia `rngzpqhfapfglxpuxmwa` (URL `https://rngzpqhfapfglxpuxmwa.supabase.co`). Organización LimpioHogar, plan Free. La cuenta de Supabase está vinculada a la cuenta de GitHub `rtobarcontreras`.
+- La base empieza vacía: no se recuperaron datos del proyecto anterior.
+- Esquema: `supabase/001-esquema-completo.sql` (ya aplicado). Reemplaza a `sql/001_create_tables.sql`, `supabase/002-trabajadora-campos.sql` y `supabase/auth-rls.sql`, que quedan marcados como OBSOLETOS y no deben ejecutarse, porque contienen políticas públicas.
+
+**Reglas de acceso definitivas:**
+- Seguridad por filas (RLS) activada en las 4 tablas: `trabajadoras`, `clientes`, `servicios` y `pagos`.
+- Una sola política por tabla, llamada `<tabla>_admin` (`trabajadoras_admin`, `clientes_admin`, `servicios_admin` y `pagos_admin`):
+  - Aplica a todas las operaciones (`for all`).
+  - Solo para el rol `authenticated`.
+  - Solo si `public.is_admin()` es verdadera, es decir, si el usuario tiene `role = admin` dentro de `app_metadata`.
+- Sin ninguna política pública (nada de `using (true)`) y sin permisos para el rol `anon` (`revoke all ... from anon`).
+- `public.is_admin()` es `security definer` con `search_path` vacío. No tiene fijo el UUID de ningún usuario: funciona con cualquier usuario autenticado que tenga el rol admin.
+- Las columnas `user_id` de `trabajadoras` y `clientes` tienen como valor por defecto `auth.uid()`.
+- Todo usuario que deba entrar a la app necesita `role = admin` en `app_metadata`. Los usuarios sin ese rol pueden iniciar sesión, pero no ven ni modifican datos.
+
+**Clave de la app:** se usa la clave anónima legacy (JWT), porque el cliente `supabase-csharp` 0.16.2 está pensado para ella.
+
+**Pendientes:**
+- [ ] Crear las cuentas de Ro y de Grisel en Supabase Auth, con `role = admin` en `app_metadata`.
+- [ ] Migrar de la clave anónima legacy a la clave publicable antes de que Supabase retire las claves legacy (inicios de 2027), verificando antes la compatibilidad de `supabase-csharp`.
+
+---
+
 *LimpioHogar SpA | Santiago, Chile | Marzo 2026*

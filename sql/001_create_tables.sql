@@ -1,3 +1,4 @@
+-- OBSOLETO: reemplazado por supabase/001-esquema-completo.sql el 14-12-2026; no ejecutar (contiene políticas públicas)
 -- ============================================
 -- LimpioHogar Agenda - Esquema de base de datos
 -- Ejecutar en Supabase SQL Editor

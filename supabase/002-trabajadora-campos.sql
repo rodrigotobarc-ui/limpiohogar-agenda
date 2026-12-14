@@ -1,3 +1,4 @@
+-- OBSOLETO: reemplazado por supabase/001-esquema-completo.sql el 14-12-2026; no ejecutar (contiene políticas públicas)
 -- =============================================================
 -- LimpioHogar - Modificar campos de Trabajadora
 -- Ejecutar en Supabase SQL Editor
