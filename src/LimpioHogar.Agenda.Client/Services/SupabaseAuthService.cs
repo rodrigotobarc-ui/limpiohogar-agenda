@@ -11,6 +11,7 @@ public interface ISupabaseAuthService
     Task LogoutAsync();
     string? GetAccessToken();
     Guid? GetUserId();
+    string? GetUserEmail();
     bool IsAuthenticated { get; }
 }
 
@@ -70,6 +71,9 @@ public class SupabaseAuthService : ISupabaseAuthService
 
     public string? GetAccessToken()
         => _supabaseClient.Auth.CurrentSession?.AccessToken;
+
+    public string? GetUserEmail()
+        => _supabaseClient.Auth.CurrentSession?.User?.Email;
 
     public Guid? GetUserId()
     {

@@ -231,7 +231,8 @@ CREATE TABLE pagos (
 - Sin registro público — solo admin crea usuarios
 
 ### 7.2 Dashboard
-- Saludo con nombre y fecha actual
+- Saludo "Buenos dias, <Nombre>" con el nombre de la persona con sesión iniciada (parte del correo anterior a la arroba, con la primera letra en mayúscula; sin correo: solo "Buenos dias"). Ver D-02.
+- Fecha actual
 - Lista servicios de hoy (trabajadora, cliente, hora, estado con badge de color)
 - Card comisión del mes (solo admin)
 - Accesos rápidos: Agendar, Nueva Trabajadora, Nuevo Cliente
@@ -433,6 +434,16 @@ Bottom navigation bar fija con 4 secciones:
 **Pendientes:**
 - [ ] Crear las cuentas de Ro y de Grisel en Supabase Auth, con `role = admin` en `app_metadata`.
 - [ ] Migrar de la clave anónima legacy a la clave publicable antes de que Supabase retire las claves legacy (inicios de 2027), verificando antes la compatibilidad de `supabase-csharp`.
+
+### D-02 (14-12-2026): Saludo de la pantalla de inicio con el nombre de la sesión
+
+**Contexto:** la pantalla de inicio (Dashboard) saludaba siempre "Buenos dias, Rodrigo", porque el nombre estaba escrito fijo en `Pages/Dashboard/Index.razor`. Grisel entra con su propia cuenta y debe ver su nombre.
+
+**Decisión:** el saludo muestra el nombre de la persona con sesión iniciada. El nombre se toma de la parte del correo anterior a la arroba, con la primera letra en mayúscula:
+- `rodrigo@limpiohogar.cl` → "Buenos dias, Rodrigo"
+- `grisel@limpiohogar.cl` → "Buenos dias, Grisel"
+
+El correo se obtiene de la sesión de Supabase mediante el servicio de sesión de la app (`ISupabaseAuthService.GetUserEmail()`). Si no hay correo disponible, el saludo es solo "Buenos dias", sin nombre. El texto "dias" se mantiene sin tilde, como estaba.
 
 ---
 
